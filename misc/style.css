@@ -1,0 +1,10 @@
+.head_div {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* space between links */
+}
+
+/* Push the 2nd link (and everything after it) to the right */
+.head_div a:nth-child(2) {
+    margin-left: auto;
+}
