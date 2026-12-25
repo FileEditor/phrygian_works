@@ -1,5 +1,5 @@
 <?php
-// Povrzuvanje so databazara: gi vcituvame pristapnite podatoci od creds.php
+// Povrzuvanje so databazara: gi vcituvame pristapnite podatoci (databaza,schema,user ii pasvord od creds.php)
 require_once __DIR__ . '/creds.php';
 
 try {
