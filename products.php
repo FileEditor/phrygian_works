@@ -9,12 +9,8 @@ require './includes/products.inc.php';
 ?>
 
     <div class="page-wrapper">
-        <aside class="sidebar">
-            <a href="/phrygian/index.php">Почетна</a>
-            <a href="/phrygian/products.php">Производи</a>
-            <a href="/phrygian/courses.php">Курсеви</a>
-            <a href="/phrygian/repairs.php">Поправки</a>
-        </aside>
+        <?php require './includes/sidebar.inc.php'; ?>
+
 
         <main>
             <div class="products-container">
