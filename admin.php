@@ -1,5 +1,5 @@
 <?php
-// Vkluci go header.inc.php (navbar, CSS, session_start)
+// Vkluci go header.inc.php (navbar, CSS, session_start)v
 require './includes/header.inc.php';
 
 // Vkluci ja konekcijata so bazata ($conn)

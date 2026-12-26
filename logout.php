@@ -1,5 +1,5 @@
 <?php
-// Zapocni sesija ako ne e zapocnata
+// Zapocni sesija ako ne e zapocnatax
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

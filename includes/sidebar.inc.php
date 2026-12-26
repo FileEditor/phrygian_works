@@ -1,5 +1,5 @@
 <?php
-// Proveri dali korisnikot e najaven i dali ima admin uloga ( za admin panelot
+// check if admin
 $isAdminUser = false;
 
 if (isset($_SESSION['user_id']) && isset($conn) && function_exists('isAdmin')) {

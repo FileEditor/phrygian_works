@@ -272,7 +272,7 @@ main {
     flex-shrink: 0;
 }
 
-/* Formata vo admin panelot - vertikalna kolona */
+/* fFormata vo admin panelot - vertikalna kolona */
 .admin-form {
     display: flex;
     flex-direction: column;

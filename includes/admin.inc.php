@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Vkluci ja konekcijata so bazata ($conn)
+// Vkluci ja konekcijata so bazata ($conn)a
 require_once __DIR__ . '/dbh.inc.php';
 
 // Vkluci gi pomosnite funkcii (isAdmin, isTechnician, itn.)
