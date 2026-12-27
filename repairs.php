@@ -17,7 +17,9 @@ require './includes/repairs.inc.php';
 
                 <!-- SUCCESS -->
                 <?php if ($message !== ''): ?>
+
                     <p class="flash"><?php echo htmlspecialchars($message); ?></p>
+
                 <?php endif; ?>
 
                 <!-- ERROR -->
@@ -27,9 +29,7 @@ require './includes/repairs.inc.php';
 
                 <?php if (isset($_SESSION['user_id']) && isCustomer($conn, $_SESSION['user_id'])): ?>
 
-                    <!-- ===================================================== -->
-                    <!-- 1. Registracija na instument za popravka        -->
-                    <!-- ===================================================== -->
+                    <!--  Registriranje na instument za popravka        -->
                     <section class="admin-section">
                         <h2>Регистрирај инструмент за поправка</h2>
 
@@ -56,14 +56,12 @@ require './includes/repairs.inc.php';
                         </form>
                     </section>
 
-                    <!-- ===================================================== -->
-                    <!-- 2. Podnesuvanje na baranje za popravka         -->
-                    <!-- ===================================================== -->
+                    <!-- Podnesuvanje na baranje za popravka         -->
                     <section class="admin-section">
                         <h2>Поднеси барање за поправка</h2>
-
-                        <?php if (empty($myInstruments)): ?>
-                            <p>Прво регистрирајте инструмент погоре за да поднесете барање.</p>
+                        !--- Proveri dali ima instrumenti korisnikot --->
+                        <?php if (empty($myInstruments)): ?><
+                            <p>Прво регистрирајте инструмент за да можете да поднесете барање.</p>
                         <?php else: ?>
                             <form method="POST" action="./includes/repairs.inc.php" class="admin-form">
                                 <input type="hidden" name="action" value="create_request">
@@ -71,8 +69,10 @@ require './includes/repairs.inc.php';
                                 <label>Инструмент:
 
                                     <select name="instrument_id" required>
-                                        <option value="">-- Избери инструмент --</option>
+                                        <option value="">Избери инструмент</option>
 
+
+                                        <!--zemi gi site instrumenti na user-->
                                         <?php foreach ($myInstruments as $inst): ?>
                                             <?php
                                             $modelText = '';
@@ -82,7 +82,11 @@ require './includes/repairs.inc.php';
                                                 $modelText = ' ' . $inst['model'];
 
                                             }
+
                                             ?>
+
+
+                                            <!--Prikazi gi site instrumenti so gi ima registrirano user-->
                                             <option value="<?php echo $inst['instrument_id']; ?>">
                                                 <?php echo htmlspecialchars($inst['name'] . ' (' . $inst['brand'] . $modelText . ')'); ?>
                                             </option>
@@ -91,25 +95,30 @@ require './includes/repairs.inc.php';
                                 </label>
 
                                 <label>Опиши го проблемот:
-                                    <input type="text" name="issue_description" placeholder="Опишете го проблемот..." required>
+
+                                    <input type="text" name="issue_description" placeholder="Опишете го проблемот..."
+                                           required>
                                 </label>
 
                                 <button type="submit">Поднеси барање</button>
-                            </form>
-                        <?php endif; ?>
+
+                                < /form>
+
+                                <?php endif; ?>
+
                     </section>
 
                 <?php endif; ?>
 
-                <!-- ===================================================== -->
-                <!-- 3. Tabela so baranja za popravka                     -->
-                <!-- ===================================================== -->
+                <!-- Tabela so baranja za popravki -->
                 <section class="admin-section">
                     <h2>Барања за поправка</h2>
 
                     <?php if (empty($repairRequests)): ?>
                         <p>Нема барања за поправка.</p>
                     <?php else: ?>
+
+
                         <table>
                             <thead>
                             <tr>
@@ -122,6 +131,8 @@ require './includes/repairs.inc.php';
                             </tr>
                             </thead>
                             <tbody>
+
+                            <!-- zemi site repair requests i priakzi gi-->
                             <?php foreach ($repairRequests as $req): ?>
                                 <tr>
                                     <td><?php echo htmlspecialchars($req['request_id']); ?></td>
@@ -139,11 +150,24 @@ require './includes/repairs.inc.php';
                                 </tr>
                             <?php endforeach; ?>
                             </tbody>
+
+
                         </table>
+
                     <?php endif; ?>
+
                 </section>
+
+
             </div>
+
+
+
+
         </main>
+
+
+
     </div>
 
 <?php require './includes/footer.inc.php'; ?>

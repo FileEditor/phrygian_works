@@ -1,5 +1,5 @@
 <?php
-// Ako repairs.inc.php se povika direktno preku POST, zapocni sesija
+// Ako repairs.inc.php se povika direktno preku POST, zapocni sesijata
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

@@ -8,7 +8,7 @@ require_once __DIR__ . '/includes/functions.inc.php';
     <?php require './includes/sidebar.inc.php'; ?>
 
     <main>
-        <h1>Nothing yet :-(</h1>
+        <h1>Nothing yet :-((</h1>
     </main>
 </div>
 
