@@ -244,7 +244,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // 4) ADMINISTRATORS (podklasa na employees)
 
             // Vnesi go kako administrator SAMO ako:
-            //   - adminot go stikliral checkboxot "Administrator" ($wantAdmin e true)
+            //   -adminot go stikliral checkboxot "Administrator" ($wantAdmin e true)
             //   - i korisnikot veke ne e administrator (!isAdmin)
             if ($wantAdmin && !isAdmin($conn, $userId)) {
                 $stmt = $conn->prepare("
@@ -258,7 +258,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Posle ova, promenite se trajni.
             $conn->commit();
 
-            $conn->commit();
 
             $_SESSION['message'] = 'Улогите на вработениот се успешно зачувани.';
             header('Location: ../admin.php');
